@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Song For You 🎵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --sky-blue: #87ceeb;
+            --soft-pink: #ffc0cb;
+            --glass: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffdee9 100%);
+            font-family: 'Pangolin', cursive;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Smooth Entry Animation for the whole page */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInPage 1.2s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--dark-blue);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px rgba(255,255,255,0.8);
+            transition: transform 0.3s ease;
+        }
+        
+        h1:hover { transform: scale(1.05); }
+
+        .player-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* Vinyl Record with Improved Realistic Grooves */
+        .vinyl-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin-bottom: -160px;
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            background: #111;
+            border-radius: 50%;
+            border: 8px solid #222;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            background-image: repeating-radial-gradient(circle, #333 0%, #111 1%, #222 2%);
+            animation: spin 6s linear infinite;
+        }
+
+        /* Glossy shine on the record */
+        .vinyl::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Glassmorphism Video Card */
+        .video-card {
+            background: var(--glass);
+            padding: 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 20px 40px rgba(0, 51, 102, 0.2);
+            z-index: 5;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .video-card:hover { transform: translateY(-10px) scale(1.02); }
+
+        iframe { border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        p {
+            font-size: 1.6rem;
+            color: var(--dark-blue);
+            margin-top: 40px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Background Icons - Forced to the back layer */
+        .floating-icon {
+            position: absolute;
+            user-select: none;
+            pointer-events: none;
+            z-index: -1; 
+            animation: softPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(0.8) translateY(0); opacity: 0; }
+            50% { transform: scale(1.2) translateY(-20px); opacity: 0.5; }
+        }
+
+        button {
+            margin-top: 2px;
+            padding: 15px 45px;
+            border-radius: 50px;
+            border: none;
+            background: var(--dark-blue);
+            color: white;
+            font-family: 'Pangolin', cursive;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 51, 102, 0.4);
+            background: #004080;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <h1>A Song For You 🎵</h1>
+
+        <div class="player-container">
+            <div class="vinyl-wrapper">
+                <div class="vinyl"></div>
+            </div>
+            <div class="video-card">
+                <iframe width="420" height="236" 
+                src="https://www.youtube.com/embed/IpFX2vq8HKw?si=GhfD5pQGR5mWXTVg" 
+                title="yung kai - blue" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <p>Every lyric makes me think of us 💙</p>
+
+        <button onclick="location.href='index.html'">Go Back</button>
+    </div>
+
+    <script>
+        function createIcons() {
+            const container = document.body;
+            const icon = document.createElement('div');
+            icon.classList.add('floating-icon');
+            
+            const list = ['💙', '💎', '✨', '🎵', '🎶', '🌌', '🏙️'];
+            icon.innerText = list[Math.floor(Math.random() * list.length)];
+            
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.top = Math.random() * 100 + 'vh';
+            icon.style.fontSize = (Math.random() * 30 + 15) + 'px';
+            icon.style.animationDelay = Math.random() * 5 + 's';
+            
+            container.appendChild(icon);
+            
+            // Cleanup to keep the page light
+            const allIcons = document.querySelectorAll('.floating-icon');
+            if (allIcons.length > 35) {
+                allIcons[0].remove();
+            }
+        }
+
+        // Pre-fill the background
+        for(let i=0; i<25; i++) {
+            createIcons();
+        }
+        
+        // Add new ones periodically
+        setInterval(createIcons, 700);
+    </script>
+</body>
+</html>

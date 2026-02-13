@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4d88;
+            --secondary: #ff85a1;
+            --bg: #fff0f3;
+            --glass: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pangolin', cursive;
+            background: linear-gradient(-45deg, #ffccd5, #fff0f3, #ffafcc, #fff0f3);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(255, 77, 136, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            z-index: 10;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #b3003b;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .cat-gif {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border-radius: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Pangolin', cursive;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, var(--primary), #ff1a66);
+            color: white;
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            position: relative;
+            /* Cubic-bezier makes the glide feel more like it's "dodging" the mouse */
+            transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .gift-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+            display: none;
+            opacity: 0;
+        }
+
+        .gift-item {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            cursor: pointer;
+            border: 2px dashed var(--primary);
+            transition: 0.3s;
+            font-weight: bold;
+            color: #b3003b;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .gift-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: #fff0f3;
+            border-style: solid;
+        }
+
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 5s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <img src="https://png.pngtree.com/png-vector/20250222/ourlarge/pngtree-a-whimsical-painting-of-two-cute-cats-sitting-close-together-png-image_15562799.png" class="cat-gif" id="displayGif">
+        <h1 id="questionText">Will you be my Valentine? 💖</h1>
+        <p id="subText">You're the sweetest thing in my world!</p>
+        
+        <div class="btn-container" id="btnContainer">
+            <button class="btn" id="yesBtn" onclick="celebrate()">YES! 😍</button>
+            <button class="btn" id="noBtn" onmouseover="handleNoHover()">No 😢</button>
+        </div>
+
+        <div class="gift-box" id="giftBox">
+            <div class="gift-item" style="animation-delay: 0.1s;" onclick="location.href='gift1.html'">🌹<br>Flowers</div>
+            <div class="gift-item" style="animation-delay: 0.2s;" onclick="location.href='gift2.html'">💌<br>Letter</div>
+            <div class="gift-item" style="animation-delay: 0.3s;" onclick="location.href='gift3.html'">🎵<br>Song</div>
+        </div>
+    </div>
+
+    <script>
+        const noPhrases = [
+            "No 😢", "Are you sure?", "Really sure??", "Think again!", 
+            "Last chance!", "Pretty please?", "You're breaking my heart!", 
+            "I'm gonna cry...", "You're joking, right?", "PLEASEEE 🥺"
+        ];
+        
+        let noCount = 0;
+        let yesScale = 1;
+
+        function handleNoHover() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Phase 1: Button stays still for first 3 hovers to tease
+            if (noCount < 3) {
+                noBtn.innerText = noPhrases[noCount + 1];
+                noCount++;
+                
+                // Visual shake effect to show it's resisting
+                noBtn.style.transform = "translateX(5px)";
+                setTimeout(() => noBtn.style.transform = "translateX(-5px)", 50);
+                setTimeout(() => noBtn.style.transform = "translateX(0)", 100);
+                
+                // Grow Yes button slightly
+                yesScale += 0.1;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                return;
+            }
+
+            // Phase 2: Button starts escaping with a glide
+            noBtn.style.position = 'fixed'; // Fixed makes it fly relative to the whole screen
+            
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            noBtn.innerText = noPhrases[Math.min(noCount, noPhrases.length - 1)];
+            noCount++;
+
+            // Yes button continues to grow bigger
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        function celebrate() {
+            const displayGif = document.getElementById('displayGif');
+            const questionText = document.getElementById('questionText');
+            const subText = document.getElementById('subText');
+            const btnContainer = document.getElementById('btnContainer');
+            const giftBox = document.getElementById('giftBox');
+            const mainCard = document.getElementById('mainCard');
+
+            // Success Transition
+            mainCard.style.transform = "scale(1.05)";
+            displayGif.src = "https://i.pinimg.com/564x/78/51/32/7851328f8479ea8efe58702ecbcce3de.jpg";
+            questionText.innerText = "YAYYY! 💖";
+            subText.innerText = "I'm the luckiest! Open your gifts below:";
+            
+            btnContainer.style.display = "none";
+            giftBox.style.display = "grid";
+            setTimeout(() => giftBox.style.opacity = "1", 10);
+
+            // Trigger Confetti
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            (function frame() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return;
+
+                const particleCount = 50 * (timeLeft / duration);
+                confetti({
+                    particleCount,
+                    startVelocity: 30,
+                    spread: 360,
+                    origin: { x: Math.random(), y: Math.random() - 0.2 },
+                    colors: ['#ff4d88', '#ffccd5', '#ffffff']
+                });
+                requestAnimationFrame(frame);
+            }());
+        }
+
+        // Animated Background Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.opacity = Math.random();
+            const duration = Math.random() * 3 + 3;
+            heart.style.animationDuration = duration + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+        setInterval(createHeart, 250);
+    </script>
+</body>
+</html>
